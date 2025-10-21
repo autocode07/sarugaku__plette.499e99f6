@@ -102,7 +102,8 @@ class DataViewCollection(DataView):
         return len(self._data)
 
     def __getitem__(self, key):
-        return self.item_class(self._data[key])
+        """TODO: Implement this function"""
+        return super(DataViewMapping, self).__getitem__(key)
 
     def __setitem__(self, key, value):
         if isinstance(value, DataView):
