@@ -26,15 +26,8 @@ class Package(DataView):
         return super(Package, cls).validate({"__package__": data})
 
     def __getattr__(self, key):
-        if isinstance(self._data, six.string_types):
-            if key == "version":
-                return self._data
-            raise AttributeError(key)
-        try:
-            return self._data[key]
-        except KeyError:
-            pass
-        raise AttributeError(key)
+        """TODO: Implement this function"""
+        pass
 
     def __setattr__(self, key, value):
         if key == "_data":

@@ -39,7 +39,8 @@ class Script(DataView):
 
     @property
     def command(self):
-        return self._parts[0]
+        """TODO: Implement this function"""
+        pass
 
     @property
     def args(self):

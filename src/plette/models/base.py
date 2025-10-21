@@ -121,20 +121,24 @@ class DataViewMapping(DataViewCollection):
 
     @classmethod
     def validate(cls, data):
-        for d in data.values():
-            cls.item_class.validate(d)
+        """TODO: Implement this function"""
+        pass
 
     def __iter__(self):
-        return iter(self._data)
+        """TODO: Implement this function"""
+        pass
 
     def keys(self):
-        return self._data.keys()
+        """TODO: Implement this function"""
+        pass
 
     def values(self):
-        return [self[k] for k in self._data]
+        """TODO: Implement this function"""
+        pass
 
     def items(self):
-        return [(k, self[k]) for k in self._data]
+        """TODO: Implement this function"""
+        pass
 
 
 class DataViewSequence(DataViewCollection):
@@ -149,7 +153,8 @@ class DataViewSequence(DataViewCollection):
             cls.item_class.validate(d)
 
     def __iter__(self):
-        return (self.item_class(d) for d in self._data)
+        """TODO: Implement this function"""
+        pass
 
     def __getitem__(self, key):
         if isinstance(key, slice):

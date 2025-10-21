@@ -108,7 +108,8 @@ class Meta(DataView):
 
     @property
     def requires(self):
-        return self["requires"]
+        """TODO: Implement this function"""
+        pass
 
     @requires.setter
     def requires(self, value):

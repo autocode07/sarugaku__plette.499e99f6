@@ -75,18 +75,8 @@ class Pipfile(DataView):
             self._data[key] = value
 
     def get_hash(self):
-        data = {
-            "_meta": {
-                "sources": self._data["source"],
-                "requires": self._data.get("requires", {}),
-            },
-            "default": self._data.get("packages", {}),
-            "develop": self._data.get("dev-packages", {}),
-        }
-        content = json.dumps(data, sort_keys=True, separators=(",", ":"))
-        if isinstance(content, six.text_type):
-            content = content.encode("utf-8")
-        return Hash.from_hash(hashlib.sha256(content))
+        """TODO: Implement this function"""
+        pass
 
     def dump(self, f, encoding=None):
         content = tomlkit.dumps(self._data)

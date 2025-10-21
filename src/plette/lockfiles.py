@@ -64,7 +64,7 @@ def _copy_jsonsafe(value):
     return six.text_type(value)
 
 
-class Lockfile(DataView):
+class Lockfile():
     """Representation of a Pipfile.lock.
     """
     __SCHEMA__ = {
