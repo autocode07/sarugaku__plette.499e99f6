@@ -99,6 +99,7 @@ class DataViewCollection(DataView):
         return "{0}({1!r})".format(type(self).__name__, self._data)
 
     def __len__(self):
+        """TODO: Implement this function"""
         return len(self._data)
 
     def __getitem__(self, key):
