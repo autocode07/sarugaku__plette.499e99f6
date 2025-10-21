@@ -26,15 +26,17 @@ class Package(DataView):
         return super(Package, cls).validate({"__package__": data})
 
     def __getattr__(self, key):
+        """TODO: Implement this function"""
         if isinstance(self._data, six.string_types):
             if key == "version":
                 return self._data
-            raise AttributeError(key)
-        try:
-            return self._data[key]
-        except KeyError:
-            pass
-        raise AttributeError(key)
+            else:
+                raise AttributeError("'{}' object has no attribute '{}'".format(self.__class__.__name__, key))
+        else:
+            if key in self._data:
+                return self._data[key]
+            else:
+                raise AttributeError("'{}' object has no attribute '{}'".format(self.__class__.__name__, key))
 
     def __setattr__(self, key, value):
         if key == "_data":
