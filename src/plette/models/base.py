@@ -149,7 +149,8 @@ class DataViewSequence(DataViewCollection):
             cls.item_class.validate(d)
 
     def __iter__(self):
-        return (self.item_class(d) for d in self._data)
+        """TODO: Implement this function"""
+        return iter(self._data)
 
     def __getitem__(self, key):
         if isinstance(key, slice):
