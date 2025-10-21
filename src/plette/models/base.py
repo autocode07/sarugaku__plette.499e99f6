@@ -131,10 +131,10 @@ class DataViewMapping(DataViewCollection):
         return self._data.keys()
 
     def values(self):
-        return [self[k] for k in self._data]
+        return [self.item_class(value) for value in self._data.values()]
 
     def items(self):
-        return [(k, self[k]) for k in self._data]
+        return [(key, self.item_class(value)) for key, value in self._data.items()]
 
 
 class DataViewSequence(DataViewCollection):
