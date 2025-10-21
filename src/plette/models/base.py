@@ -121,8 +121,17 @@ class DataViewMapping(DataViewCollection):
 
     @classmethod
     def validate(cls, data):
-        for d in data.values():
-            cls.item_class.validate(d)
+        if not cerberus:  # Skip validation if Cerberus is not available.
+            return
+        schema = cls.__SCHEMA__
+        key = id(schema)
+        try:
+            v = VALIDATORS[key]
+        except KeyError:
+            v = VALIDATORS[key] = cerberus.Validator(schema, allow_unknown=True)
+        if v.validate(data, normalize=False):
+            return
+        raise ValidationError(data, v)
 
     def __iter__(self):
         return iter(self._data)
